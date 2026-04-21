@@ -1,0 +1,41 @@
+# Conda environment for the genotype_rnaseq Nextflow pipeline.
+# Single env covering the orchestrator (nextflow) AND every
+# process tool. The LSF launcher (run_genotype.sh) activates
+# this env on a compute node, then submits each process via
+# the lsf executor.
+#
+# Point all three per-tool conda params at the same env path:
+#   --conda_star     /path/to/conda/envs/rnagt
+#   --conda_gatk     /path/to/conda/envs/rnagt
+#   --conda_bcftools /path/to/conda/envs/rnagt
+#
+# Create with:
+#   mamba env create -f rnagt.yaml
+# (or `conda env create -f rnagt.yaml` if mamba is unavailable)
+
+name: rnagt
+
+channels:
+  - conda-forge
+  - bioconda
+
+dependencies:
+  # Workflow orchestrator. The bsub-submitted launcher activates
+  # this env so the `nextflow` driver runs on a compute node
+  # rather than a login node.
+  - nextflow>=23.04
+
+  # Aligner
+  - star=2.7.11b
+
+  # Variant calling, BAM preprocessing, and bundled Picard tools.
+  # The pipeline calls Picard utilities via `gatk AddOrReplaceReadGroups`
+  # and `gatk MarkDuplicates`, so a standalone picard package is not needed.
+  - gatk4=4.5.0.0
+
+  # Post-call filtering + VCF indexing (htslib provides bgzip/tabix)
+  - bcftools=1.19
+  - htslib=1.19
+
+  # Pulled in transitively by gatk4 / nextflow, pinned to avoid surprises.
+  - openjdk=17
