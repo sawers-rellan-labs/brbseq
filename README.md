@@ -110,7 +110,7 @@ Three steps to deploy on the `sara` cluster:
    `PATH CONFIGURATION` block.
 3. **Submit from the directory containing `samplesheet.csv`**:
    ```bash
-   bsub < /path/to/inv4m/scripts/01_hpc_pipelines/nextflow/rnagt/run_genotype.sh
+   bsub < /path/to/rnagt/run_genotype.sh
    ```
 
 The launcher submits the Nextflow orchestrator itself to a compute node — login

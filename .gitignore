@@ -1,0 +1,18 @@
+# Data (directory or symlink)
+/data
+
+# Nextflow
+work/
+.nextflow/
+.nextflow.log*
+results/
+pipeline_info/
+
+# Logs
+*.log
+genotype_rnaseq_*.out
+genotype_rnaseq_*.err
+
+# OS / editor
+.DS_Store
+*.swp
