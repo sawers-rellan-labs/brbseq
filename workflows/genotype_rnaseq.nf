@@ -13,9 +13,12 @@ workflow GENOTYPE_RNASEQ {
     ch_samples = Channel
         .fromPath(params.samplesheet, checkIfExists: true)
         .splitCsv(header: true)
-        .map { row -> tuple(row.sample_id, row.library_id,
-                            file(row.fastq_1, checkIfExists: true),
-                            file(row.fastq_2, checkIfExists: true)) }
+        .map { row ->
+            // single-end (BRBseq): fastq_2 is blank -> pass [] so STAR runs SE
+            def fq2 = row.fastq_2?.trim() ? file(row.fastq_2, checkIfExists: true) : []
+            tuple(row.sample_id, row.library_id,
+                  file(row.fastq_1, checkIfExists: true), fq2)
+        }
 
     // Reference and known-sites bundles — kept as tuples so the
     // .fai/.dict and .tbi always stage alongside their primary file.

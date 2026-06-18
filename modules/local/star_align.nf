@@ -12,13 +12,14 @@ process STAR_ALIGN {
     path "${library_id}Log.final.out", emit: log
 
     script:
+    def reads = fastq_2 ? "${fastq_1} ${fastq_2}" : "${fastq_1}"
     """
     STAR \\
         --runThreadN ${task.cpus} \\
         --genomeDir ${star_index} \\
         --sjdbGTFfile ${gtf} \\
         --readFilesCommand zcat \\
-        --readFilesIn ${fastq_1} ${fastq_2} \\
+        --readFilesIn ${reads} \\
         --outSAMtype BAM SortedByCoordinate \\
         --outFileNamePrefix ${library_id} \\
         --outReadsUnmapped Fastx

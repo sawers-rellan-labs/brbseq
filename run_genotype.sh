@@ -27,7 +27,7 @@ set -euo pipefail
 GENOME="/rsstu/users/r/rrellan/sara/ref/Zm-B73-REFERENCE-NAM-5.0.fa"
 GENOME_FAI="${GENOME}.fai"
 GENOME_DICT="/rsstu/users/r/rrellan/sara/ref/Zm-B73-REFERENCE-NAM-5.0.dict"
-STAR_INDEX="/rsstu/users/r/rrellan/sara/ref/NAM5_CHR"
+STAR_INDEX="/rsstu/users/r/rrellan/sara/ref/STAR_index"
 GTF="/rsstu/users/r/rrellan/sara/ref/Zea_mays.Zm-B73-REFERENCE-NAM-5.0.56.gtf"
 KNOWN_SITES="/rsstu/users/r/rrellan/sara/ref/zea_mays.vcf.gz"
 KNOWN_SITES_IDX="${KNOWN_SITES}.tbi"
