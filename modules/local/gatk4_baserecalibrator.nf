@@ -4,7 +4,9 @@ process GATK4_BASERECALIBRATOR {
     tag "${chromosome}"
 
     input:
-    tuple val(chromosome), path(split_bams), path(split_bais)
+    val chromosome
+    path split_bams
+    path split_bais
     tuple path(fasta), path(fai), path(dict)
     tuple path(known_sites), path(known_sites_idx)
 

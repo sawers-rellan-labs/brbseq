@@ -20,15 +20,15 @@ workflow JOINT_BQSR {
     known_sites   // tuple(vcf, tbi)
 
     main:
-    // BaseRecalibrator scatter: every chromosome sees every library BAM
+    // BaseRecalibrator scatter: every chromosome sees every library BAM.
+    // Pass the collected BAM/BAI lists as broadcast (value-channel) inputs.
+    // NOT via .combine() — combine flattens the collected list into the
+    // tuple, so the process would bind only the first BAM and silently
+    // recalibrate on a single library (one read group), corrupting the table.
     ch_all_bams = split_bams.map { sid, lid, bam, bai -> bam }.collect()
     ch_all_bais = split_bams.map { sid, lid, bam, bai -> bai }.collect()
 
-    ch_scatter = chromosomes
-        .combine(ch_all_bams)
-        .combine(ch_all_bais)
-
-    GATK4_BASERECALIBRATOR(ch_scatter, reference, known_sites)
+    GATK4_BASERECALIBRATOR(chromosomes, ch_all_bams, ch_all_bais, reference, known_sites)
     GATK4_GATHERBQSRREPORTS(GATK4_BASERECALIBRATOR.out.table.collect())
 
     // Group per-library BAMs by sample_id so ApplyBQSR collapses
