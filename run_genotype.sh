@@ -31,8 +31,12 @@ STAR_INDEX="/rsstu/users/r/rrellan/sara/ref/STAR_index"
 GTF="/rsstu/users/r/rrellan/sara/ref/Zea_mays.Zm-B73-REFERENCE-NAM-5.0.56.gtf"
 KNOWN_SITES="/rsstu/users/r/rrellan/sara/ref/zea_mays.vcf.gz"
 KNOWN_SITES_IDX="${KNOWN_SITES}.tbi"
-SAMPLESHEET="samplesheet.csv"
-OUTDIR="./results"
+# Absolute paths so the launch is independent of the submission cwd.
+SAMPLESHEET="/rsstu/users/r/rrellan/BZea/brbseq/samplesheet.csv"
+# Dedicated run dir keeps the (large) work/ and results/ isolated from the repo.
+RUN_DIR="/rsstu/users/r/rrellan/BZea/brbseq/run_full"
+OUTDIR="${RUN_DIR}/results"
+WORKDIR="${RUN_DIR}/work"
 
 # Optional: gene interval list for GenotypeGVCFs (leave empty to skip)
 INTERVALS=""
@@ -49,7 +53,14 @@ RNAGT_ENV="/share/maize/frodrig4/conda/env/rnagt"
 source ~/.bashrc
 conda activate "${RNAGT_ENV}"
 
-PIPELINE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# Absolute pipeline dir (BASH_SOURCE is unreliable under `bsub < script`, which
+# runs an LSF-spooled copy). main.nf, nextflow.config and conf/ live here.
+PIPELINE_DIR="/rsstu/users/r/rrellan/BZea/brbseq"
+
+# Run from an isolated dir so .nextflow/, work/ and results/ stay self-contained
+# and -resume always finds this run's cache.
+mkdir -p "${RUN_DIR}"
+cd "${RUN_DIR}"
 
 echo "========================================================"
 echo "RNA-seq Germline Genotyping Pipeline"
@@ -68,6 +79,7 @@ fi
 nextflow run "${PIPELINE_DIR}/main.nf" \
     -profile lsf \
     -resume \
+    -work-dir         "${WORKDIR}" \
     --samplesheet     "${SAMPLESHEET}" \
     --genome          "${GENOME}" \
     --genome_fai      "${GENOME_FAI}" \
