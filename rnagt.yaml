@@ -22,8 +22,9 @@ channels:
 dependencies:
   # Workflow orchestrator. The bsub-submitted launcher activates
   # this env so the `nextflow` driver runs on a compute node
-  # rather than a login node.
-  - nextflow>=23.04
+  # rather than a login node. Pinned to 24.x: Nextflow 25.x+ ships a
+  # strict config parser that rejects this repo's classic config syntax.
+  - nextflow=24.04.4
 
   # Aligner
   - star=2.7.11b
@@ -31,11 +32,14 @@ dependencies:
   # Variant calling, BAM preprocessing, and bundled Picard tools.
   # The pipeline calls Picard utilities via `gatk AddOrReplaceReadGroups`
   # and `gatk MarkDuplicates`, so a standalone picard package is not needed.
-  - gatk4=4.5.0.0
+  - gatk4=4.6.1.0
+
+  # BAM sort/index, faidx
+  - samtools=1.21
 
   # Post-call filtering + VCF indexing (htslib provides bgzip/tabix)
-  - bcftools=1.19
-  - htslib=1.19
+  - bcftools=1.21
+  - htslib=1.21
 
   # Pulled in transitively by gatk4 / nextflow, pinned to avoid surprises.
   - openjdk=17
