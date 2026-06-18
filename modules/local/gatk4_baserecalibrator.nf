@@ -1,7 +1,7 @@
 // Scatter BaseRecalibrator across chromosomes; receives ALL split BAMs jointly.
 // One recal table per chromosome — gathered downstream.
 process GATK4_BASERECALIBRATOR {
-    tag "chr${chromosome}"
+    tag "${chromosome}"
 
     input:
     tuple val(chromosome), path(split_bams), path(split_bais)
@@ -9,7 +9,7 @@ process GATK4_BASERECALIBRATOR {
     tuple path(known_sites), path(known_sites_idx)
 
     output:
-    path "chr${chromosome}_recal.table", emit: table
+    path "${chromosome}_recal.table", emit: table
 
     script:
     def bam_inputs = (split_bams instanceof List ? split_bams : [split_bams])
@@ -20,6 +20,6 @@ process GATK4_BASERECALIBRATOR {
         --known-sites ${known_sites} \\
         --intervals ${chromosome} \\
         ${bam_inputs} \\
-        -O chr${chromosome}_recal.table
+        -O ${chromosome}_recal.table
     """
 }
