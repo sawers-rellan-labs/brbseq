@@ -30,9 +30,10 @@ with the wideseq panel, and feed RTIGER. It was already run for inv4m on Hazel �
 1. `git clone https://github.com/sawers-rellan-labs/rnagt` on Hazel; `cd rnagt`.
 2. Conda env: reuse `/share/maize/frodrig4/conda/env/rnagt` (already built), or
    `mamba env create -f rnagt.yaml`.
-3. Build `samplesheet.csv` from `hannah/metadata.txt` — one row per sample:
-   `sample_id=PN#_SID#`, `library_id=PN#_SID#` (or plate), `fastq_1=.../clean_reads/<...>_clean.fastq.gz`,
-   `fastq_2=` (empty, single-end). 379 rows for the summer batch.
+3. Build `samplesheet.csv` with `metadata/build_samplesheet.awk` (joins
+   `metadata.csv` + `Bzea_metadata.csv` and applies the inv4m taxonomy), one row per sample:
+   `sample_id=PN#_SID#`, `library_id=PN#` (BRBseq pool), `fastq_1=.../03_trimmed/PN#_SID#_trimmed.fq.gz`,
+   `fastq_2=` (empty, single-end). One row per available fastq (379 in the summer batch).
 4. Edit the PATH CONFIG block in `run_genotype.sh` (defaults already correct for the sara ref):
    - `GENOME=/rsstu/users/r/rrellan/sara/ref/Zm-B73-REFERENCE-NAM-5.0.fa` (+ `.fai`, `.dict`) ✓
    - `STAR_INDEX=/rsstu/users/r/rrellan/sara/ref/NAM5_CHR`
@@ -48,7 +49,7 @@ with the wideseq panel, and feed RTIGER. It was already run for inv4m on Hazel �
 7. Extract per-sample `FORMAT/AD` → RTIGER 6-col (`Chr Pos RefBase RefCount AltBase AltCount`,
    RefCount=AD[0]=B73, AltCount=AD[1]=teo). One file per sample under `data/brbseq/counts/`.
 8. Autotune RTIGER per donor (rigidity0=50) → common schema → compare vs skim / MolBreeding
-   array / consensus-map sim. (Continues `agent/brbseq_genotyping_plan.md` steps 3–7.)
+   array / consensus-map sim. (Downstream RTIGER genotyping steps, tracked separately.)
 
 ## Local scratch this session (safe to delete; nothing written to the mount)
 `data/brbseq/` (gitignored): `ref/` reference copy, `sites/wideseq_all.pos.gz(.tbi)`,
