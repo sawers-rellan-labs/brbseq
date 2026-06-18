@@ -18,7 +18,9 @@
 #   3. From the directory containing your samplesheet:
 #        bsub < /path/to/run_genotype.sh
 
-set -euo pipefail
+# NOTE: strict mode is enabled AFTER `conda activate` below. Sourcing
+# ~/.bashrc and conda's init reference unbound vars / return non-zero, which
+# trip `set -u`/`set -e` and kill the job before it starts.
 
 # ============================================================
 # PATH CONFIGURATION — edit these for your run
@@ -52,6 +54,7 @@ RNAGT_ENV="/share/maize/frodrig4/conda/env/rnagt"
 
 source ~/.bashrc
 conda activate "${RNAGT_ENV}"
+set -euo pipefail   # safe now that ~/.bashrc + conda are sourced
 
 # Absolute pipeline dir (BASH_SOURCE is unreliable under `bsub < script`, which
 # runs an LSF-spooled copy). main.nf, nextflow.config and conf/ live here.
