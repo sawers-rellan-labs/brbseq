@@ -5,7 +5,7 @@
 #BSUB -n 1
 #BSUB -R "rusage[mem=8GB]"
 #BSUB -W 72:00
-#BSUB -q sara
+#BSUB -q serial
 
 # RNA-seq germline SNP genotyping pipeline.
 # Submits the Nextflow orchestrator to a compute node so a long-
