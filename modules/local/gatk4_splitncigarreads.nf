@@ -13,7 +13,6 @@ process GATK4_SPLITNCIGARREADS {
     script:
     """
     gatk SplitNCigarReads \\
-        --use-original-qualities \\
         -R ${fasta} \\
         -I ${bam} \\
         -O ${library_id}_split.bam

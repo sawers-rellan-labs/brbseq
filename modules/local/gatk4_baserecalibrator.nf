@@ -18,7 +18,6 @@ process GATK4_BASERECALIBRATOR {
     gatk BaseRecalibrator \\
         -R ${fasta} \\
         --known-sites ${known_sites} \\
-        --use-original-qualities \\
         --intervals ${chromosome} \\
         ${bam_inputs} \\
         -O chr${chromosome}_recal.table

@@ -16,3 +16,12 @@ genotype_rnaseq_*.err
 # OS / editor
 .DS_Store
 *.swp
+
+# Resource sweep run outputs (keep scripts + samplesheets, not the work/results)
+results_sweep/
+work_sweep/
+sweep_run/
+sweep/*.out
+sweep/*.err
+sweep/benchmark_summary.txt
+sweep/rss.dat
