@@ -11,6 +11,7 @@ process GATK4_ADDORREPLACEREADGROUPS {
     tuple val(sample_id), val(library_id), path("${library_id}_rg.bam"), emit: bam
 
     script:
+    def plate = sample_id.replaceFirst(/_SID.*/, '')   // RGPU = plate (sequencing batch)
     """
     gatk --java-options "-Xmx${task.memory.toGiga() - 1}g" AddOrReplaceReadGroups \\
         -I  ${bam} \\
@@ -19,7 +20,7 @@ process GATK4_ADDORREPLACEREADGROUPS {
         -RGID ${library_id} \\
         -RGLB ${library_id} \\
         -RGPL illumina \\
-        -RGPU ${library_id} \\
+        -RGPU ${plate} \\
         -RGSM ${sample_id}
     """
 }

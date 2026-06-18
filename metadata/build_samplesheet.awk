@@ -52,8 +52,10 @@ ARGIND==3 {
   fq = FASTQDIR "/" sid "_trimmed.fq.gz"
 
   print sid,nil,acc,f1,bc1,bc2,L1,sp2,anc,tcd,inv,$7,$4,$10,$11,$13,$12,$14,fq >> META
-  lib=sid; sub(/_SID.*/,"",lib)          # library_id = BRBseq pool (PN#)
-  print sid","lib","fq"," >> SHEET
+  # library_id = sample_id: must be unique (it is the RGID/RGLB key and the
+  # per-sample output filename stem; the plate is the PN# prefix). RGPU=plate
+  # is derived in the AddReadGroups module.
+  print sid","sid","fq"," >> SHEET
   n++
 }
 END { printf "wrote %d sample rows (skipped %d metadata rows w/o fastq)\n", n, skipped > "/dev/stderr" }
