@@ -10,6 +10,7 @@ include { GATK4_GENOTYPEGVCFS }     from '../../modules/local/gatk4_genotypegvcf
 include { GATK4_SELECTVARIANTS }    from '../../modules/local/gatk4_selectvariants'
 include { GATK4_VARIANTFILTRATION } from '../../modules/local/gatk4_variantfiltration'
 include { BCFTOOLS_PASS }           from '../../modules/local/bcftools_pass'
+include { GATK4_COLLECTALLELICCOUNTS } from '../../modules/local/gatk4_collectalleliccounts'
 
 workflow JOINT_GENOTYPING {
     take:
@@ -30,8 +31,17 @@ workflow JOINT_GENOTYPING {
     GATK4_VARIANTFILTRATION(GATK4_SELECTVARIANTS.out.vcf, reference)
     BCFTOOLS_PASS(GATK4_VARIANTFILTRATION.out.vcf)
 
+    // Per-sample allelic counts at the final BRBseq SNP positions
+    // (snps_pass.vcf.gz as -L). The cohort VCF is a single emission, so
+    // .first() makes it a value channel broadcast to every per-sample BAM.
+    ch_sites = BCFTOOLS_PASS.out.vcf
+        .combine(BCFTOOLS_PASS.out.tbi)
+        .first()
+    GATK4_COLLECTALLELICCOUNTS(recal_bams, ch_sites, reference)
+
     emit:
-    raw_vcf      = GATK4_GENOTYPEGVCFS.out.vcf
-    filtered_vcf = GATK4_VARIANTFILTRATION.out.vcf
-    pass_vcf     = BCFTOOLS_PASS.out.vcf
+    raw_vcf       = GATK4_GENOTYPEGVCFS.out.vcf
+    filtered_vcf  = GATK4_VARIANTFILTRATION.out.vcf
+    pass_vcf      = BCFTOOLS_PASS.out.vcf
+    allelic_counts = GATK4_COLLECTALLELICCOUNTS.out.counts
 }
