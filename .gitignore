@@ -37,3 +37,5 @@ sweep/*.out
 sweep/*.err
 sweep/benchmark_summary.txt
 sweep/rss.dat
+sweep/dag_current.svg
+sweep/n1_wholegenome_trace.tsv
