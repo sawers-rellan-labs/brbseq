@@ -19,6 +19,7 @@ process GATK4_HAPLOTYPECALLER {
         -I ${bam} \\
         --dont-use-soft-clipped-bases \\
         --stand-call-conf 20.0 \\
+        --native-pair-hmm-threads ${task.cpus} \\
         -ERC GVCF \\
         -O ${sample_id}.g.vcf.gz
     """
