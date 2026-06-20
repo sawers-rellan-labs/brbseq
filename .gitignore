@@ -16,6 +16,18 @@ genotype_rnaseq_*.err
 # OS / editor
 .DS_Store
 *.swp
+.idea/
+.vscode/
+
+# Agent / tooling (Claude Code, MCP, etc.)
+.claude/
+.agents/
+agent/
+.mcp.json
+skills-lock.json
+
+# Watchdog driver logs (only genotype_rnaseq_* matched above)
+run_full/watchdog_*.out
 
 # Resource sweep run outputs (keep scripts + samplesheets, not the work/results)
 results_sweep/
